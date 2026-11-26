@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>蔡笑语 · 论证工程师面试</title>
+<style>
+  :root{
+    --bg:#F7F4ED;
+    --paper:#FBF9F4;
+    --ink:#1F2A44;
+    --ink2:#3E4758;
+    --muted:#6B7280;
+    --gold:#B08A4A;
+    --gold-soft:#D8C39A;
+    --line:#D9D2C3;
+    --blue:#2F5D8A;
+    --dark:#141C2E;
+    --white:#FFFFFF;
+    --serif:"Songti SC","SimSun","Noto Serif SC",serif;
+    --sans:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#0E1522;font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+  body{overflow:hidden}
+  button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+  a{color:var(--blue);text-decoration:none;border-bottom:1px solid rgba(47,93,138,.35)}
+  #stage{position:absolute;width:1600px;height:900px;transform-origin:top left;background:var(--bg);overflow:hidden}
+  .slide{position:absolute;inset:0;width:1600px;height:900px;padding:58px 72px 64px;display:none;background:var(--bg)}
+  .slide.active{display:block;animation:slideIn .28s ease both}
+  @keyframes slideIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .slide.dark{background:var(--dark);color:#fff}
+  .slide-head{position:relative;margin-bottom:22px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+  .section-label{font-size:12px;letter-spacing:.18em;color:var(--gold);font-weight:700;display:flex;align-items:center;gap:10px;text-transform:uppercase}
+  .section-label::before{content:"";width:28px;height:1px;background:var(--gold);display:inline-block}
+  h1{font-family:var(--serif);font-size:40px;line-height:1.22;margin:13px 0 9px;font-weight:700;color:var(--ink);letter-spacing:.01em}
+  .subtitle{font-size:18px;line-height:1.6;color:var(--muted);margin:0;max-width:1180px;padding-left:14px;border-left:2px solid var(--gold)}
+  .slide-foot{position:absolute;left:72px;right:72px;bottom:26px;display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#8A8173;border-top:1px solid var(--line);padding-top:10px;letter-spacing:.04em}
+  .page{font-family:var(--serif);font-size:11px;color:#8A8173}
+  .slide.dark .slide-foot{border-top-color:rgba(255,255,255,.16);color:#8F9AAE}
+  .slide.dark .slide-foot .page{color:#8F9AAE}
+
+  /* cover */
+  .cover{background:var(--dark);color:#fff;padding:0;overflow:hidden}
+  .cover .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:80px 80px;mask-image:linear-gradient(90deg,transparent 0%,#000 38%,#000 100%)}
+  .cover .orb{position:absolute;right:-190px;top:-170px;width:760px;height:760px;border:1px solid rgba(176,138,74,.24);border-radius:50%}
+  .cover .orb::after{content:"";position:absolute;inset:128px;border:1px solid rgba(176,138,74,.16);border-radius:50%}
+  .cover .top{position:absolute;top:52px;left:72px;right:72px;display:flex;justify-content:space-between;font-size:11px;letter-spacing:.18em;color:#C9B58E}
+  .cover .body{position:absolute;left:72px;top:228px;width:1040px}
+  .cover .kicker{font-size:12px;letter-spacing:.24em;color:var(--gold-soft);margin-bottom:22px}
+  .cover h1{font-family:var(--serif);font-size:72px;line-height:1.12;color:#fff;margin:0 0 18px;letter-spacing:.02em}
+  .cover .sub{font-size:24px;color:#C9D0DC;line-height:1.5}
+  .cover .rule{width:96px;height:2px;background:var(--gold);margin:28px 0}
+  .cover .meta{position:absolute;left:72px;right:72px;bottom:64px;display:grid;grid-template-columns:1.1fr 1.2fr 1.7fr;gap:40px;border-top:1px solid rgba(255,255,255,.18);padding-top:22px}
+  .cover .meta .label{font-size:10px;letter-spacing:.18em;color:#8F9AAE;margin-bottom:6px}
+  .cover .meta .value{font-size:16px;color:#fff}
+
+  /* catalog */
+  .catalog-wrap{display:grid;grid-template-columns:1fr 230px;gap:54px;margin-top:16px}
+  .catalog{display:grid;grid-template-columns:86px 1fr 1.15fr;gap:0 28px}
+  .catalog .num,.catalog .title,.catalog .note{border-top:1px solid var(--line);padding:22px 0}
+  .catalog .num{font-family:var(--serif);font-size:30px;color:var(--gold);padding-top:20px}
+  .catalog .title{font-size:21px;font-weight:700;color:var(--ink);display:flex;align-items:center}
+  .catalog .note{font-size:14px;color:var(--muted);line-height:1.6;display:flex;align-items:center}
+  .catalog-aside{border-left:1px solid var(--line);padding-left:26px;color:var(--muted);font-size:13px;line-height:1.9}
+  .catalog-aside b{color:var(--ink);font-weight:700}
+
+  /* about */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:2px}
+  .about-card{background:var(--paper);border:1px solid var(--line);padding:16px 20px 14px;min-height:222px}
+  .about-card .k{font-size:10px;letter-spacing:.16em;color:var(--gold);font-weight:700;margin-bottom:4px}
+  .about-card h3{font-family:var(--serif);font-size:20px;margin:0 0 8px;color:var(--ink)}
+  .about-card ul{margin:0;padding:0;list-style:none}
+  .about-card li{position:relative;padding-left:14px;font-size:13px;line-height:1.62;color:var(--ink2);margin-bottom:6px}
+  .about-card li::before{content:"";position:absolute;left:0;top:.68em;width:5px;height:1px;background:var(--gold)}
+  .about-card li b{color:var(--ink);font-weight:600}
+  .about-card .foot{margin-top:9px;padding-top:7px;border-top:1px solid var(--line);font-size:10.5px;color:var(--muted);line-height:1.5}
+  .cap-strip{margin-top:14px;border-top:1px solid var(--line);padding-top:12px;display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+  .cap .t{font-size:12px;font-weight:700;color:var(--ink);margin-bottom:3px}
+  .cap .e{font-size:11px;color:var(--muted);line-height:1.45}
+  .cap .n{font-family:var(--serif);color:var(--gold);font-size:13px;margin-right:6px}
+  .about-note{margin-top:14px;border-left:2px solid var(--gold);padding-left:14px;font-size:13px;color:var(--ink2);line-height:1.6}
+
+  /* research system */
+  .research-grid{display:grid;grid-template-columns:1fr 1fr 1.08fr;gap:16px;margin-top:4px}
+  .research-col{border:1px solid var(--line);background:var(--paper);padding:16px 18px 14px;display:flex;flex-direction:column;min-height:512px}
+  .research-col.dark{background:var(--dark);border-color:var(--dark);color:#fff}
+  .research-col .tag{font-size:10px;letter-spacing:.16em;color:var(--gold);font-weight:700}
+  .research-col h3{font-family:var(--serif);font-size:21px;margin:5px 0 7px;color:var(--ink)}
+  .research-col.dark h3{color:#fff}
+  .research-col .mini{height:76px;margin:0 0 4px}
+  .research-col .rows{display:flex;flex-direction:column;gap:0}
+  .research-col .row{display:grid;grid-template-columns:50px 1fr;gap:8px;font-size:12.6px;line-height:1.55;color:var(--ink2);border-top:1px solid var(--line);padding:7px 0}
+  .research-col .row .l{font-size:9.5px;letter-spacing:.1em;color:var(--gold);font-weight:700;padding-top:2px}
+  .research-col.dark .row{color:#D7DDE8;border-top-color:rgba(255,255,255,.14)}
+  .research-col .actions{margin-top:0;padding-top:8px;display:flex;gap:14px;flex-wrap:wrap}
+  .spacer{flex:1;min-height:8px}
+  .col-note{border-left:2px solid var(--gold);padding-left:10px;font-size:11px;color:var(--muted);line-height:1.5;margin-bottom:10px}
+  .research-col.dark .col-note{border-left-color:var(--gold-soft);color:#C9D0DC}
+  .btn{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--gold);border-bottom:1px solid var(--gold-soft);padding-bottom:2px;cursor:pointer}
+  .research-col.dark .btn{color:var(--gold-soft);border-bottom-color:rgba(216,195,154,.5)}
+  .research-thesis{margin-top:13px;border-left:2px solid var(--gold);padding-left:14px;font-size:13.5px;color:var(--ink2);line-height:1.6}
+
+  /* two-column project pages */
+  .two-col{display:grid;grid-template-columns:1.12fr .88fr;gap:30px;margin-top:2px;height:560px}
+  .two-col.wide-right{grid-template-columns:1fr 1.04fr}
+  .two-col.balanced{grid-template-columns:1fr 1fr}
+  .stack{display:flex;flex-direction:column}
+  .block{border-top:1px solid var(--line);padding:12px 0 11px;display:grid;grid-template-columns:36px 1fr;gap:12px}
+  .block:first-child{border-top:none;padding-top:2px}
+  .block .n{font-family:var(--serif);font-size:18px;color:var(--gold);line-height:1.2}
+  .block h3{font-size:14.5px;font-weight:700;margin:0 0 4px;color:var(--ink)}
+  .block p{margin:0;font-size:12.8px;line-height:1.68;color:var(--ink2)}
+  .figure{border:1px solid var(--line);background:#fff;padding:8px;display:flex;flex-direction:column;gap:5px;min-height:0;overflow:hidden}
+  .figure img{width:100%;height:100%;object-fit:contain;display:block;min-height:0}
+  .figure .cap{font-size:10px;color:var(--muted);line-height:1.4;padding:0 2px}
+  .figure-stack{display:flex;flex-direction:column;gap:11px;height:560px;overflow:hidden}
+  .figure-stack .figure{flex:1;min-height:0}
+  .chain{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:11.5px;color:var(--ink2);flex-wrap:wrap}
+  .chain span{border-bottom:1px solid var(--gold-soft);padding-bottom:2px}
+  .chain i{color:var(--gold);font-style:normal}
+  .metric-row{display:flex;gap:28px;margin-top:12px;border-top:1px solid var(--line);padding-top:9px}
+  .metric-row div{font-size:10.5px;color:var(--muted);line-height:1.35}
+  .metric-row b{display:block;font-family:var(--serif);font-size:21px;color:var(--gold);line-height:1.1;font-weight:700}
+  .framework{height:560px;border:1px solid var(--line);background:#fff;padding:22px 24px;display:flex;flex-direction:column;justify-content:flex-start;gap:14px}
+  .fstage{display:grid;grid-template-columns:38px 1fr;gap:12px;border-top:1px solid var(--line);padding-top:11px}
+  .fstage:first-child{border-top:none;padding-top:0}
+  .fn{font-family:var(--serif);font-size:18px;color:var(--gold)}
+  .ft{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:3px}
+  .fd{font-size:12px;line-height:1.6;color:var(--ink2)}
+  .fo{font-size:10.5px;color:var(--muted);margin-top:4px;line-height:1.5}
+  .fmain{margin-top:auto;border-top:1px solid var(--line);padding-top:9px;font-size:10.5px;color:var(--muted);line-height:1.6}
+  .fcap{font-size:10px;color:var(--muted);margin-top:6px}
+  .insight-bar{margin-top:14px;background:var(--dark);color:#fff;padding:11px 18px;font-size:12.5px;line-height:1.5;border-left:3px solid var(--gold)}
+  .insight-bar b{color:var(--gold-soft);font-weight:600}
+  .proof{margin-top:11px;display:flex;gap:18px;border-top:1px solid var(--line);padding-top:9px;flex-wrap:wrap}
+  .proof .item{font-size:11px;color:var(--muted)}
+  .proof .item b{color:var(--ink);font-weight:600}
+  .proof .dot{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--gold);margin-right:6px;vertical-align:middle}
+
+  /* internships */
+  .intern-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:2px}
+  .intern-col{padding:0 28px}
+  .intern-col:first-child{padding-left:0;border-right:1px solid var(--line)}
+  .intern-col:last-child{padding-right:0}
+  .intern-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+  .intern-head h3{font-family:var(--serif);font-size:21px;margin:0;color:var(--ink)}
+  .intern-head .period{font-size:10.5px;color:var(--muted);letter-spacing:.06em}
+  .intern-row{border-top:1px solid var(--line);padding:9px 0}
+  .intern-row .l{font-size:9.5px;letter-spacing:.12em;color:var(--gold);font-weight:700;margin-bottom:3px}
+  .intern-row p{margin:0;font-size:12.5px;line-height:1.62;color:var(--ink2)}
+  .intern-cap{margin-top:7px;font-size:11px;color:var(--muted);line-height:1.5}
+  .intern-cap b{color:var(--ink)}
+  .methods{margin-top:12px;border-top:1px solid var(--line);padding-top:11px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .method .n{font-family:var(--serif);color:var(--gold);font-size:14px;margin-right:6px}
+  .method .t{font-size:12.5px;font-weight:700;color:var(--ink)}
+  .method .e{font-size:11px;color:var(--muted);margin-top:2px;line-height:1.45}
+  .highlight-strip{margin-top:14px;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .highlight-strip div{padding:11px 14px;border-right:1px solid var(--line)}
+  .highlight-strip div:last-child{border-right:none}
+  .highlight-strip b{display:block;font-family:var(--serif);font-size:23px;color:var(--gold);font-weight:700;line-height:1.1}
+  .highlight-strip span{font-size:10.5px;color:var(--muted);display:block;margin-top:3px}
+  .story-strip{margin-top:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .story{border-top:1px solid var(--line);padding-top:9px}
+  .story .n{font-family:var(--serif);color:var(--gold);font-size:13px;margin-right:5px}
+  .story .t{font-size:12px;font-weight:700;color:var(--ink);line-height:1.45}
+  .story .e{font-size:10.5px;color:var(--muted);line-height:1.5;margin-top:3px}
+
+  /* matrix */
+  .matrix-wrap{display:grid;grid-template-columns:1fr 286px;gap:26px;margin-top:2px}
+  .legend{display:flex;gap:14px;font-size:10.5px;color:var(--muted);margin-bottom:7px}
+  .legend span{display:inline-flex;align-items:center;gap:5px}
+  .matrix{display:grid;grid-template-columns:206px repeat(5,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+  .matrix .cell{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:11px 8px;font-size:12px;line-height:1.35;min-height:74px;display:flex;flex-direction:column;justify-content:center}
+  .matrix .head{background:#F1ECE2;font-weight:700;color:var(--ink);font-size:11px;text-align:center;align-items:center}
+  .matrix .rowhead{background:var(--paper);font-weight:600;color:var(--ink);font-size:11.5px}
+  .matrix .cell.clickable{cursor:pointer;transition:background .15s}
+  .matrix .cell.clickable:hover{background:#F1ECE2}
+  .matrix .dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px;vertical-align:middle;flex:none}
+  .dot-strong{background:var(--gold)}
+  .dot-mid{background:transparent;border:1px solid var(--gold)}
+  .dot-none{background:transparent;border:1px dashed #C9C2B4}
+  .matrix .ev{font-size:10px;color:var(--muted);margin-top:2px}
+  .matrix .gap{grid-column:1 / -1;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:#FBF3E6;border-left:3px solid var(--gold);padding:9px 12px;font-size:11px;color:var(--ink2);line-height:1.5}
+  .aside-box{border-left:2px solid var(--gold);padding-left:18px;font-size:12.5px;line-height:1.8;color:var(--ink2)}
+  .aside-box b{color:var(--ink)}
+  .aside-box .small{font-size:10.5px;color:var(--muted);margin-top:10px;line-height:1.6}
+
+  /* plan */
+  .plan-grid{display:grid;grid-template-columns:1.22fr .78fr;gap:34px;margin-top:2px}
+  .timeline{position:relative;padding-left:26px}
+  .timeline::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:1px;background:var(--line)}
+  .phase{position:relative;padding:0 0 30px 0}
+  .phase::before{content:"";position:absolute;left:-24px;top:4px;width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px var(--bg)}
+  .phase .time{font-size:10.5px;letter-spacing:.12em;color:var(--gold);font-weight:700}
+  .phase h3{font-family:var(--serif);font-size:20px;margin:3px 0 6px;color:var(--ink)}
+  .phase ul{margin:0;padding:0;list-style:none}
+  .phase li{position:relative;padding-left:14px;font-size:12.5px;line-height:1.62;color:var(--ink2);margin-bottom:4px}
+  .phase li::before{content:"";position:absolute;left:0;top:.66em;width:5px;height:1px;background:var(--gold)}
+  .commit{background:var(--dark);color:#fff;padding:22px 24px;display:flex;flex-direction:column;gap:16px}
+  .commit h3{font-family:var(--serif);font-size:20px;margin:0 0 2px;color:#fff}
+  .commit .item{border-top:1px solid rgba(255,255,255,.15);padding-top:11px}
+  .commit .item .n{font-size:9.5px;letter-spacing:.14em;color:var(--gold-soft);margin-bottom:4px}
+  .commit .item p{margin:0;font-size:12.5px;line-height:1.62;color:#D7DDE8}
+  .plan-goal{margin-top:13px;border-left:2px solid var(--gold);padding-left:14px;font-size:13.5px;color:var(--ink2);line-height:1.6}
+  .plan-goal b{color:var(--ink)}
+  .plan-note{margin-top:16px;background:var(--dark);color:#D7DDE8;padding:12px 18px;font-size:12.5px;line-height:1.55;border-left:3px solid var(--gold)}
+  .plan-note b{color:var(--gold-soft);font-weight:600}
+
+  /* closing */
+  .closing{background:var(--dark);color:#fff;padding:0;overflow:hidden}
+  .closing .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:80px 80px;mask-image:linear-gradient(90deg,transparent 0%,#000 38%,#000 100%)}
+  .closing .body{position:absolute;left:72px;top:238px;width:1120px}
+  .closing .kicker{font-size:12px;letter-spacing:.22em;color:var(--gold-soft);margin-bottom:20px}
+  .closing h1{font-family:var(--serif);font-size:62px;line-height:1.2;color:#fff;margin:0 0 18px}
+  .closing .sub{font-size:20px;color:#C9D0DC;line-height:1.6}
+  .closing .contact{position:absolute;left:72px;right:72px;bottom:78px;display:grid;grid-template-columns:repeat(3,1fr);gap:30px;border-top:1px solid rgba(255,255,255,.18);padding-top:20px}
+  .closing .contact .label{font-size:10px;letter-spacing:.18em;color:#8F9AAE;margin-bottom:5px}
+  .closing .contact .value{font-size:15px;color:#fff}
+
+  /* HUD */
+  #hud{position:fixed;inset:0;pointer-events:none;z-index:50;font-family:var(--sans)}
+  .progress{position:absolute;top:0;left:0;right:0;height:3px;display:flex;gap:2px;background:rgba(255,255,255,.05)}
+  .progress .seg{flex:1;background:rgba(20,28,46,.10);transition:background .2s}
+  .progress .seg.on{background:var(--gold)}
+  .help-fab{position:absolute;top:18px;right:20px;width:26px;height:26px;border:1px solid var(--line);border-radius:50%;background:rgba(247,244,237,.65);color:#8A8173;font-size:13px;pointer-events:auto;opacity:.55}
+  .help-fab:hover{opacity:1;background:var(--gold);color:#fff;border-color:var(--gold)}
+  body.on-dark .help-fab{background:rgba(20,28,46,.6);color:#C9D0DC;border-color:rgba(255,255,255,.2)}
+  body.clean #hud{display:none}
+
+  /* overview */
+  #overview{position:fixed;inset:0;background:rgba(14,21,34,.97);z-index:80;display:none;padding:48px 68px;overflow:auto}
+  #overview.open{display:block}
+  .ov-foot{position:absolute;left:68px;bottom:26px;font-size:11px;color:#8F9AAE;letter-spacing:.04em}
+  .ov-head{display:flex;justify-content:space-between;align-items:baseline;color:#fff;margin-bottom:24px}
+  .ov-head h2{font-family:var(--serif);font-size:28px;margin:0;font-weight:700}
+  .ov-head .close{color:#C9D0DC;font-size:12px;border:1px solid rgba(255,255,255,.2);padding:6px 12px}
+  .ov-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+  .ov-card{background:#F7F4ED;border:1px solid rgba(255,255,255,.2);padding:14px;min-height:132px;cursor:pointer;transition:transform .15s}
+  .ov-card:hover{transform:translateY(-3px)}
+  .ov-card .n{font-family:var(--serif);color:var(--gold);font-size:18px}
+  .ov-card .t{font-size:12px;font-weight:700;color:var(--ink);margin-top:8px;line-height:1.4}
+  .ov-card .s{font-size:10px;color:var(--muted);margin-top:4px;line-height:1.4}
+
+  /* drawer */
+  #backdrop{position:fixed;inset:0;background:rgba(14,21,34,.32);z-index:85;display:none}
+  #backdrop.show{display:block}
+  #drawer{position:fixed;top:0;right:0;width:480px;height:100vh;background:#FBF9F4;border-left:1px solid var(--line);z-index:90;transform:translateX(100%);transition:transform .25s ease;display:flex;flex-direction:column}
+  #drawer.open{transform:none}
+  .drawer-head{padding:26px 30px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:20px}
+  .drawer-head .k{font-size:10px;letter-spacing:.16em;color:var(--gold);font-weight:700}
+  .drawer-head h2{font-family:var(--serif);font-size:23px;margin:6px 0 0;color:var(--ink);line-height:1.3}
+  .drawer-close{width:32px;height:32px;border:1px solid var(--line);border-radius:50%;font-size:16px;color:var(--ink);flex:none}
+  .drawer-body{padding:22px 30px 40px;overflow:auto;font-size:13px;line-height:1.7;color:var(--ink2)}
+  .drawer-body h3{font-size:13.5px;color:var(--ink);margin:18px 0 6px}
+  .drawer-body h3:first-child{margin-top:0}
+  .drawer-body ul{margin:0;padding-left:18px}
+  .drawer-body li{margin-bottom:6px}
+  .drawer-body .metric{display:flex;gap:18px;flex-wrap:wrap;margin:8px 0 2px}
+  .drawer-body .metric div{min-width:86px}
+  .drawer-body .metric b{font-family:var(--serif);font-size:22px;color:var(--gold);font-weight:700;display:block;line-height:1.1}
+  .drawer-body .metric span{font-size:10px;color:var(--muted);display:block;margin-top:2px}
+  .drawer-body .note{font-size:11px;color:var(--muted);border-left:2px solid var(--line);padding-left:10px;margin-top:12px;line-height:1.6}
+
+  /* help */
+  #help{position:fixed;inset:0;background:rgba(14,21,34,.92);z-index:100;display:none;place-items:center}
+  #help.open{display:grid}
+  .help-card{width:540px;background:#F7F4ED;color:var(--ink);padding:30px 34px}
+  .help-card h2{font-family:var(--serif);font-size:24px;margin:0 0 16px}
+  .help-card table{width:100%;border-collapse:collapse;font-size:12.5px}
+  .help-card td{padding:7px 0;border-bottom:1px solid var(--line)}
+  .help-card td:first-child{width:120px;color:var(--gold);font-weight:700}
+  .help-card .close{margin-top:18px;font-size:12px;color:var(--muted);border-bottom:1px solid var(--line)}
+
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+  @media print{
+    html,body{background:#fff;overflow:visible}
+    #hud,#overview,#drawer,#backdrop,#help{display:none!important}
+    #stage{position:static;transform:none!important;width:auto;height:auto;background:#fff;overflow:visible!important}
+    .slide{display:block!important;position:relative;page-break-after:always;break-after:page;zoom:.8}
+    .slide.active{animation:none}
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 01 cover -->
+  <section class="slide cover dark active" data-section="00" data-title="封面" data-sub="空间信息应用与项目论证">
+    <div class="grid"></div><div class="orb"></div>
+    <div class="top"><span>CASIC · 第一事业部</span><span>2027 届校招 · 线上面试</span></div>
+    <div class="body">
+      <div class="kicker">INTERVIEW PRESENTATION · 2026.11</div>
+      <h1>空间信息应用与项目论证</h1>
+      <div class="sub">我的学习、研究与实践经历</div>
+      <div class="rule"></div>
+      <div class="sub" style="font-size:16px;color:#AEB7C6">以空间数据支撑行业需求分析、方案设计与项目论证</div>
+    </div>
+    <div class="meta">
+      <div><div class="label">PRESENTER</div><div class="value">蔡笑语</div></div>
+      <div><div class="label">POSITION</div><div class="value">论证工程师 · 第一事业部</div></div>
+      <div><div class="label">BACKGROUND</div><div class="value">大连理工大学 · 城乡规划硕士 · 2027 届 · 预备党员</div></div>
+    </div>
+  </section>
+
+  <!-- 02 catalog -->
+  <section class="slide" data-section="00" data-title="汇报提纲" data-sub="四章，回答四个问题">
+    <div class="slide-head">
+      <div class="section-label">CONTENTS</div>
+      <h1>汇报提纲</h1>
+      <p class="subtitle">四章，依次介绍我的专业训练、研究路径、实践方法与工作设想。</p>
+    </div>
+    <div class="catalog-wrap">
+      <div class="catalog">
+        <div class="num">01</div><div class="title">关于我</div><div class="note">学习、研究、项目与实习：一页看懂我的训练结构</div>
+        <div class="num">02</div><div class="title">研究路径</div><div class="note">点、线、面三条研究路径：从场所认知到应急配置</div>
+        <div class="num">03</div><div class="title">实习与工作方法</div><div class="note">百度、比特大陆：需求洞察、方案设计与交付</div>
+        <div class="num">04</div><div class="title">岗位理解与工作设想</div><div class="note">我对岗位要求的理解、能力对照与前三年工作设想</div>
+      </div>
+      <aside class="catalog-aside">
+        <b>10 页 · 约 12 分钟</b><br>
+        专业训练 · 研究路径<br>
+        实践经历 · 工作设想
+      </aside>
+    </div>
+    <div class="slide-foot"><span>蔡笑语 · 论证工程师面试 · 2026.11</span><span class="page">02 / 10</span></div>
+  </section>
+
+  <!-- 03 about -->
+  <section class="slide" data-section="01" data-title="关于我" data-sub="学习、研究、项目与实习">
+    <div class="slide-head">
+      <div class="section-label">01 · 关于我</div>
+      <h1>我的学习、研究、项目与实习</h1>
+      <p class="subtitle">空间信息是主线，研究训练问题定义与空间分析，实习训练方案设计与交付。</p>
+    </div>
+    <div class="about-grid">
+      <div class="about-card">
+        <div class="k">01 · EDUCATION</div><h3>学习经历</h3>
+        <ul>
+          <li>东北林业大学 · 风景园林本科（2019–2023）</li>
+          <li><b>大连理工大学 · 城乡规划硕士</b>（2024–2027），均分 91.13，专业排名 <b>1/25</b></li>
+          <li>根特大学 · 城市规划交换（2025–2026），英文资料阅读；CET-6 525</li>
+          <li>课程：GIS 空间分析、遥感应用、城市规划新技术、AIGC 参数化设计</li>
+        </ul>
+        <div class="foot">代表成果：专业排名 1/25；根特交换；预备党员；校演讲团</div>
+      </div>
+      <div class="about-card">
+        <div class="k">02 · RESEARCH</div><h3>研究经历</h3>
+        <ul>
+          <li><b>城市认知场所</b>：34 万+ POI，DBSCAN + 语义共现，量化站点认知边界</li>
+          <li><b>街景慢行</b>：街景 AI + 多目标路径；小论文投《西部人居环境学刊》在审</li>
+          <li><b>低空消防应急</b>：大连全域，风险—约束—缺口—配置（硕士学位论文）</li>
+          <li>方法：30m 栅格、PSR、RF/SHAP、2SFCA、受限路径</li>
+        </ul>
+        <div class="foot">代表成果：30m 风险图；34 万 POI 分析路线；小论文在审</div>
+      </div>
+      <div class="about-card">
+        <div class="k">03 · PROJECTS</div><h3>项目经历</h3>
+        <ul>
+          <li><b>算能白牌化方案</b>：15+ 企业客户，能力清单→方案→交付</li>
+          <li><b>自助诊断 Agent</b>：多 Agent + RAG，问答准确率 72%→92%</li>
+          <li><b>喊呗旅行搭子小程序</b>：产品设计到上线，<a href="https://brook-cai147.github.io/heybay/" target="_blank">查看作品</a></li>
+          <li>角色：承担产品设计、方案交付与评测闭环</li>
+        </ul>
+        <div class="foot">代表成果：15+ 客户方案；72%→92%；小程序上线</div>
+      </div>
+      <div class="about-card">
+        <div class="k">04 · INTERNSHIPS</div><h3>实习经历</h3>
+        <ul>
+          <li><b>百度 · 推荐策略</b>（2026.07–09）：沉浸识别、LTV 模型、A/B</li>
+          <li><b>比特大陆·算能 · AI 平台</b>（2026.03–06）：方案交付、模型评测</li>
+          <li><b>上海锋芒 · 教育增长</b>（2025.06–12）：支付页转化、LTV 分层</li>
+          <li>能力：指标定义、A/B、客户对接、交付管理</li>
+        </ul>
+        <div class="foot">代表成果：Feed DAU +0.09%；交付 4→2 周</div>
+      </div>
+    </div>
+    <div class="cap-strip">
+      <div class="cap"><div class="t"><span class="n">01</span>空间数据治理</div><div class="e">34 万 POI 清洗、质检与标准化</div></div>
+      <div class="cap"><div class="t"><span class="n">02</span>空间分析与建模</div><div class="e">30m 风险图、2SFCA、选址配置</div></div>
+      <div class="cap"><div class="t"><span class="n">03</span>AI 与 Agent 工程化</div><div class="e">RAG、多 Agent、评测闭环</div></div>
+      <div class="cap"><div class="t"><span class="n">04</span>方案写作与表达</div><div class="e">2 万字报告、白皮书、讲标</div></div>
+      <div class="cap"><div class="t"><span class="n">05</span>客户对接与交付</div><div class="e">15+ 客户、交付 4→2 周</div></div>
+    </div>
+    <div class="insight-bar" style="margin-top:14px"><b>我的训练覆盖空间数据分析、行业需求理解与方案材料撰写，</b>习惯在明确边界与约束的前提下，把技术结果转化为可讨论、可决策的方案。</div>
+    <div class="slide-foot"><span>蔡笑语 · 论证工程师面试 · 2026.11</span><span class="page">03 / 10</span></div>
+  </section>
+
+  <!-- 04 research system -->
+  <section class="slide" data-section="02" data-title="研究路径：点、线、面" data-sub="从场所认知到体验优化，再到应急配置">
+    <div class="slide-head">
+      <div class="section-label">02 · 研究路径</div>
+      <h1>研究路径：点、线、面</h1>
+      <p class="subtitle">点、线关注人本感知与空间体验，面关注风险约束下的空间配置；方法在变，主线不变。</p>
+    </div>
+    <div class="research-grid">
+      <div class="research-col">
+        <div class="tag">POINT · 01</div>
+        <h3>城市认知场所</h3>
+        <svg class="mini" viewBox="0 0 300 80" aria-hidden="true">
+          <ellipse cx="150" cy="42" rx="94" ry="29" fill="none" stroke="#B08A4A" stroke-dasharray="4 4" opacity=".55"/>
+          <g fill="#1F2A44" opacity=".55">
+            <circle cx="108" cy="34" r="2.4"/><circle cx="126" cy="46" r="2.2"/><circle cx="144" cy="30" r="2.6"/><circle cx="160" cy="47" r="2.3"/><circle cx="178" cy="36" r="2.5"/><circle cx="194" cy="45" r="2.1"/><circle cx="120" cy="56" r="2.1"/><circle cx="172" cy="58" r="2.2"/><circle cx="88" cy="44" r="1.8"/><circle cx="210" cy="38" r="1.8"/>
+          </g>
+          <g fill="#B08A4A"><circle cx="136" cy="42" r="3.2"/><circle cx="156" cy="37" r="2.8"/><circle cx="168" cy="50" r="2.6"/></g>
+        </svg>
+        <div class="rows">
+          <div class="row"><div class="l">对象</div><div>地铁站周边 POI</div></div>
+          <div class="row"><div class="l">问题</div><div>物理距离 ≠ 心理认知</div></div>
+          <div class="row"><div class="l">方法</div><div>DBSCAN + 语义共现</div></div>
+          <div class="row"><div class="l">输出</div><div>认知边界 / 关联业态</div></div>
+          <div class="row"><div class="l">能力</div><div>数据治理 / 空间聚类</div></div>
+          <div class="row"><div class="l">成果</div><div>西安路 / 青泥洼桥案例；95%+ 数据准确率</div></div>
+        </div>
+        <div class="spacer"></div>
+        <div class="col-note">从“物理距离”到“认知距离”。</div>
+        <div class="actions"><span class="btn" data-drawer="point">展开研究细节 →</span></div>
+      </div>
+      <div class="research-col">
+        <div class="tag">LINE · 02</div>
+        <h3>街景慢行体验</h3>
+        <svg class="mini" viewBox="0 0 300 80" aria-hidden="true">
+          <path d="M18 60 L84 42 L150 54 L218 26 L282 36" fill="none" stroke="#D9D2C3" stroke-width="2"/>
+          <path d="M84 42 L150 54 L218 26" fill="none" stroke="#B08A4A" stroke-width="2.8"/>
+          <g fill="#1F2A44"><circle cx="18" cy="60" r="3"/><circle cx="84" cy="42" r="3.4"/><circle cx="150" cy="54" r="3.4"/><circle cx="218" cy="26" r="3.4"/><circle cx="282" cy="36" r="3"/></g>
+          <g fill="#B08A4A"><circle cx="84" cy="42" r="1.5"/><circle cx="150" cy="54" r="1.5"/><circle cx="218" cy="26" r="1.5"/></g>
+        </svg>
+        <div class="rows">
+          <div class="row"><div class="l">对象</div><div>街道网络</div></div>
+          <div class="row"><div class="l">问题</div><div>最短 ≠ 最美 / 最安全</div></div>
+          <div class="row"><div class="l">方法</div><div>街景 AI + 多目标路径</div></div>
+          <div class="row"><div class="l">输出</div><div>美景—安全—效率路线</div></div>
+          <div class="row"><div class="l">能力</div><div>AI 评价 / 多目标优化</div></div>
+          <div class="row"><div class="l">成果</div><div>四层技术架构；小论文在审</div></div>
+        </div>
+        <div class="spacer"></div>
+        <div class="col-note">从“最短路径”到“体验路径”。</div>
+        <div class="actions"><span class="btn" data-drawer="line">展开研究细节 →</span></div>
+      </div>
+      <div class="research-col dark">
+        <div class="tag">AREA · 03</div>
+        <h3>低空消防应急</h3>
+        <svg class="mini" viewBox="0 0 300 80" aria-hidden="true">
+          <g fill="#FFFFFF" opacity=".10">
+            <rect x="28" y="12" width="26" height="12"/><rect x="58" y="12" width="26" height="12"/><rect x="88" y="12" width="26" height="12"/><rect x="118" y="12" width="26" height="12"/><rect x="148" y="12" width="26" height="12"/><rect x="178" y="12" width="26" height="12"/><rect x="208" y="12" width="26" height="12"/><rect x="238" y="12" width="26" height="12"/>
+            <rect x="28" y="28" width="26" height="12"/><rect x="58" y="28" width="26" height="12"/><rect x="88" y="28" width="26" height="12"/><rect x="118" y="28" width="26" height="12"/><rect x="148" y="28" width="26" height="12"/><rect x="178" y="28" width="26" height="12"/><rect x="208" y="28" width="26" height="12"/><rect x="238" y="28" width="26" height="12"/>
+            <rect x="28" y="44" width="26" height="12"/><rect x="58" y="44" width="26" height="12"/><rect x="88" y="44" width="26" height="12"/><rect x="118" y="44" width="26" height="12"/><rect x="148" y="44" width="26" height="12"/><rect x="178" y="44" width="26" height="12"/><rect x="208" y="44" width="26" height="12"/><rect x="238" y="44" width="26" height="12"/>
+          </g>
+          <g fill="#B08A4A" opacity=".85"><rect x="88" y="28" width="26" height="12"/><rect x="118" y="28" width="26" height="12"/><rect x="118" y="44" width="26" height="12"/><rect x="148" y="44" width="26" height="12"/><rect x="178" y="28" width="26" height="12"/></g>
+        </svg>
+        <div class="rows">
+          <div class="row"><div class="l">对象</div><div>大连全域</div></div>
+          <div class="row"><div class="l">问题</div><div>高风险 ≠ 高可达</div></div>
+          <div class="row"><div class="l">方法</div><div>双轨风险 + 2SFCA + 选址</div></div>
+          <div class="row"><div class="l">输出</div><div>缺口识别 / 机巢配置</div></div>
+          <div class="row"><div class="l">能力</div><div>风险建模 / 方案配置</div></div>
+          <div class="row"><div class="l">成果</div><div>30m 风险图；四类场景；55+19 站</div></div>
+        </div>
+        <div class="spacer"></div>
+        <div class="col-note">从“风险图”到“配置图”。</div>
+        <div class="actions"><span class="btn" data-drawer="face">展开研究细节 →</span><span class="btn" data-jump="4">查看问题与方法 →</span></div>
+      </div>
+    </div>
+    <div class="research-thesis">三种空间对象，共用一套“人本感知 + 空间分析 + 方案配置”的方法。</div>
+    <div class="slide-foot"><span>蔡笑语 · 论证工程师面试 · 2026.11</span><span class="page">04 / 10</span></div>
+  </section>
+
+  <!-- 05 face 1 -->
+  <section class="slide" data-section="02" data-title="低空消防应急（上）：风险识别与运行约束" data-sub="从风险需求到低空响应的分析框架">
+    <div class="slide-head">
+      <div class="section-label">02 · 研究路径 / 面</div>
+      <h1>低空消防应急：风险识别、运行约束与响应缺口</h1>
+      <p class="subtitle">以大连全域为例，构建从风险需求到低空响应的分析框架。</p>
+    </div>
+    <div class="two-col balanced">
+      <div class="stack">
+        <div class="block"><div class="n">01</div><div><h3>问题</h3><p>大连是“山—海—城—林—岛”复合地域，地面消防 5 分钟覆盖仅为零星斑块；低空经济政策窗口出现，但缺少空间配置依据。</p></div></div>
+        <div class="block"><div class="n">02</div><div><h3>数据</h3><p>MODIS 火点、POI、98.8 万栋建筑、人口栅格、路网与 55+19 座消防站，统一到 30m 栅格；全域 13,276 km²。</p></div></div>
+        <div class="block"><div class="n">03</div><div><h3>方法</h3><p>城市 PSR+G1–CRITIC，野地 RF/SHAP；剥离响应层 R 得到需求面；对地后果、三维可飞性、16 邻域受限路径；多模式 2SFCA+LISA。</p></div></div>
+        <div class="block"><div class="n">04</div><div><h3>判断</h3><p>论证的第一步是定义需求与约束，而不是先讲技术；需求与可飞性明确之后，才谈设施建在哪里。</p></div></div>
+        <div class="proof">
+          <div class="item"><span class="dot"></span><b>多源数据融合</b>：火点 / 建筑 / 人口 / 路网</div>
+          <div class="item"><span class="dot"></span><b>空间建模</b>：PSR / RF / 2SFCA</div>
+          <div class="item"><span class="dot"></span><b>可达性分析</b>：地面 + 低空</div>
+        </div>
+        <div style="margin-top:8px"><span class="btn" data-drawer="face-method">展开方法与数据细节 →</span></div>
+        <div class="chain"><span>风险识别</span><i>→</i><span>约束筛查</span><i>→</i><span>可达诊断</span><i>→</i><span>缺口配置</span></div>
+        <div class="metric-row">
+          <div><b>1,268</b><span>野地火点</span></div>
+          <div><b>55+19</b><span>消防站</span></div>
+          <div><b>4 类</b><span>典型场景</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="framework">
+          <div class="fstage"><div class="fn">01</div><div><div class="ft">需求侧 · 风险与需求</div><div class="fd">城市建成区 PSR + G1–CRITIC；野地 MODIS 火点 + RF/SHAP；剥离响应层 R，得到纯粹需求面 D_fire。</div><div class="fo">输出：D_fire 需求面、五级风险图</div></div></div>
+          <div class="fstage"><div class="fn">02</div><div><div class="ft">约束侧 · 运行与可飞</div><div class="fd">对地后果（M350 / FC30）、三维可飞性（超高层、电力、空域）、16 邻域受限路径。</div><div class="fo">输出：对地风险面、可飞性底座、受限到达时间</div></div></div>
+          <div class="fstage"><div class="fn">03</div><div><div class="ft">耦合 · 可达与缺口</div><div class="fd">地面路网 + 低空受限路径，多模式高斯 2SFCA；双变量 LISA 与风险加权基尼识别错配。</div><div class="fo">输出：多模式可达性、缺口热点、公平指标</div></div></div>
+          <div class="fstage"><div class="fn">04</div><div><div class="ft">配置 · 场景与设施</div><div class="fd">四类场景 → 功能 → 机型 → 机巢；MCLP / p-Median 做共址、新增、空域协同情景比选。</div><div class="fo">输出：四类场景配置、候选机巢优先区</div></div></div>
+          <div class="fstage"><div class="fn">05</div><div><div class="ft">评估 · 覆盖与公平</div><div class="fd">风险覆盖率、缺口面积收敛、风险加权基尼；方法可迁移到应急、林草、水利、自然资源。</div><div class="fo">输出：配置方案评估 / 迁移建议</div></div></div>
+        </div>
+        <div class="fcap">论文研究框架：需求—约束—耦合—配置—评估</div>
+      </div>
+    </div>
+    <div class="slide-foot"><span>蔡笑语 · 论证工程师面试 · 2026.11</span><span class="page">05 / 10</span></div>
+  </section>
+
+  <!-- 06 face 2 -->
+  <section class="slide" data-section="02" data-title="低空消防应急（下）：响应缺口与设施配置" data-sub="从响应缺口到设施配置">
+    <div class="slide-head">
+      <div class="section-label">02 · 研究路径 / 面</div>
+      <h1>从响应缺口到设施配置：低空消防的空间方案</h1>
+      <p class="subtitle">在需求与约束的交集上，识别真正需要补位的空间。</p>
+    </div>
+    <div class="two-col wide-right">
+      <div class="stack">
+        <div class="block"><div class="n">01</div><div><h3>结果</h3><p>识别“高风险—低可达”缺口；高风险集中在南部主城—旅顺半岛与中北部山地；主城高密、临港石化、山林 WUI、离岸海岛四类场景差异明显。</p></div></div>
+        <div class="block"><div class="n">02</div><div><h3>配置</h3><p>场景→功能→机型→机巢；MCLP/p-Median 做配置比选；共址、新增、空域协同三类情景。</p></div></div>
+        <div class="block"><div class="n">03</div><div><h3>判断</h3><p>论证不是罗列技术，而是把需求、约束、代价和方案放在同一张图上，让决策者能判断“做不做、怎么做、值不值”。</p></div></div>
+        <div class="block"><div class="n">04</div><div><h3>迁移</h3><p>同一套方法可迁移到应急、林草、水利、自然资源等空间信息应用；低空、遥感与空间分析是共同底座。</p></div></div>
+        <div class="proof">
+          <div class="item"><span class="dot"></span><b>缺口诊断</b>：高风险 ∧ 低可达</div>
+          <div class="item"><span class="dot"></span><b>方案配置</b>：场景 / 机型 / 机巢</div>
+          <div class="item"><span class="dot"></span><b>跨场景迁移</b>：应急 / 林草 / 水利</div>
+        </div>
+        <div style="margin-top:8px"><span class="btn" data-drawer="face-config">展开结果与配置细节 →</span></div>
+        <div class="chain"><span>缺口识别</span><i>→</i><span>场景匹配</span><i>→</i><span>机型配置</span><i>→</i><span>选址比选</span></div>
+        <div class="metric-row">
+          <div><b>4 类</b><span>典型场景</span></div>
+          <div><b>3 类</b><span>配置情景</span></div>
+          <div><b>2 种</b><span>响应模式</span></div>
+        </div>
+      </div>
+      <div class="figure" style="height:100%">
+        <img src="assets/scenario_matrix.png" alt="不同地域适配不同的消防无人机场景范式">
+        <div class="cap">四类场景—机型—机巢配置矩阵：同一套空间信息方法，输出不同的功能与制度配置。</div>
+      </div>
+    </div>
+    <div class="insight-bar"><b>论证的落点，不是一张图，而是一套可被决策者使用的配置方案。</b> 先定义需求，再算约束与代价，最后把方案落到空间上。</div>
+    <div class="slide-foot"><span>蔡笑语 · 论证工程师面试 · 2026.11</span><span class="page">06 / 10</span></div>
+  </section>
+
+  <!-- 07 internships -->
+  <section class="slide" data-section="03" data-title="实习与工作方法" data-sub="百度与比特大陆：指标、方案与交付">
+    <div class="slide-head">
+      <div class="section-label">03 · 实习与工作方法</div>
+      <h1>实习经历：需求洞察、方案设计与交付管理</h1>
+      <p class="subtitle">百度推荐策略 / 比特大陆·算能 AI 平台：从需求洞察到方案交付。</p>
+    </div>
+    <div class="intern-grid">
+      <div class="intern-col">
+        <div class="intern-head"><h3>百度 · 推荐策略</h3><span class="period">2026.07–09</span></div>
+        <div class="intern-row"><div class="l">工作内容</div><p>短剧/合集延续消费；用户沉浸状态识别；LTV 短剧模型；<b>高光点 AI 标注与互动特效工作流</b>（5 步），评论数 +50%。</p></div>
+        <div class="intern-row"><div class="l">方法</div><p>user-agent + 内容理解 + 消费历史 → 样本与特征模型；Rankmixer 升级 LTV；A/B 实验验证。</p></div>
+        <div class="intern-row"><div class="l">结果</div><p>人均时长 +2%，快滑率 -0.53%，有效播放率 +0.32%；Feed DAU +0.09%，入口时长 +0.93%。</p></div>
+        <div class="intern-cap"><b>能力：</b>需求洞察 · 指标定义 · 实验验证</div>
+      </div>
+      <div class="intern-col">
+        <div class="intern-head"><h3>比特大陆 · 算能 AI 平台</h3><span class="period">2026.03–06</span></div>
+        <div class="intern-row"><div class="l">工作内容</div><p>面向 <b>15+ 企业客户</b> 的白牌化模型服务：品牌定制、模型服务、智能助手、计费运营。</p></div>
+        <div class="intern-row"><div class="l">方法</div><p>能力清单 → <b>客户需求</b> → <b>方案裁剪</b> → 交付；<b>白皮书 / 计费 / 调用文档</b>；20+ 模型评测。</p></div>
+        <div class="intern-row"><div class="l">结果</div><p><b>交付周期 4→2 周</b>；自助诊断 Agent 问答准确率 72%→92%，首响从天级到分钟级。</p></div>
+        <div class="intern-cap"><b>能力：</b>客户对接 · 方案设计 · 文档撰写 · 交付管理</div>
+      </div>
+    </div>
+    <div class="methods">
+      <div class="method"><span class="n">01</span><span class="t">需求洞察</span><div class="e">先把“好不好”变成可测的指标，再谈方案。</div></div>
+      <div class="method"><span class="n">02</span><span class="t">方案设计</span><div class="e">在客户约束下做取舍，而不是把能力全部堆上去。</div></div>
+      <div class="method"><span class="n">03</span><span class="t">交付管理</span><div class="e">文档、SOP、看板，让方案可复制、可交接。</div></div>
+    </div>
+    <div class="highlight-strip">
+      <div><b>DAU +0.09%</b><span>百度 · Feed 流</span></div>
+      <div><b>4→2 周</b><span>算能 · 交付周期</span></div>
+      <div><b>72%→92%</b><span>诊断 Agent · 准确率</span></div>
+      <div><b>15+</b><span>企业客户 · 白牌化</span></div>
+    </div>
+    <div style="margin-top:9px"><span class="btn" data-drawer="baidu">展开百度细节 →</span>　<span class="btn" data-drawer="bitmain">展开算能细节 →</span></div>
+    <div class="story-strip">
+      <div class="story"><div class="t"><span class="n">01</span>用户行为 → 可训练特征</div><div class="e">百度：user-agent + 内容理解 + 消费历史，先定义样本，再谈模型。</div></div>
+      <div class="story"><div class="t"><span class="n">02</span>能力清单 → 客户方案</div><div class="e">算能：先盘点我们有什么，再按客户约束裁剪，而不是全部堆上去。</div></div>
+      <div class="story"><div class="t"><span class="n">03</span>一次交付 → 可复制流程</div><div class="e">算能：白皮书、计费/调用文档、SOP，让下一次交付更快。</div></div>
+    </div>
+    <div class="insight-bar"><b>两段实习分别让我接触到需求判断与方案交付两种工作方式；</b>它们与论证工作的部分环节相通，也让我更清楚自己需要在军工项目流程与投标商务上继续学习。</div>
+    <div class="slide-foot"><span>蔡笑语 · 论证工程师面试 · 2026.11</span><span class="page">07 / 10</span></div>
+  </section>
+
+  <!-- 08 matrix -->
+  <section class="slide" data-section="04" data-title="岗位理解：我的经历与我理解的岗位要求" data-sub="结合训练与项目经历，谈我对岗位要求的理解">
+    <div class="slide-head">
+      <div class="section-label">04 · 岗位理解</div>
+      <h1>我的经历与我理解的岗位要求</h1>
+      <p class="subtitle">结合专业训练、项目经历与实习，谈谈我对岗位要求的理解。</p>
+    </div>
+    <div class="matrix-wrap">
+      <div>
+        <div class="legend"><span><i class="dot dot-strong"></i>较有基础</span><span><i class="dot dot-mid"></i>有接触</span><span><i class="dot dot-none"></i>继续学习</span><span style="color:#8A8173">点击单元格看证据</span></div>
+        <div class="matrix">
+          <div class="cell head">我理解的岗位要求</div>
+          <div class="cell head">城市认知研究</div>
+          <div class="cell head">街景慢行研究</div>
+          <div class="cell head">低空消防研究</div>
+          <div class="cell head">百度</div>
+          <div class="cell head">算能</div>
+
+          <div class="cell rowhead">地信 / 遥感 / 测绘，或林草、水利、应急背景</div>
+          <div class="cell clickable" data-title="城市认知 × 专业背景" data-evidence="城乡规划硕士；34 万 POI 空间治理；DBSCAN 空间聚类，方法属于空间信息应用。"><i class="dot dot-mid"></i><span class="ev">空间数据治理</span></div>
+          <div class="cell clickable" data-title="街景慢行 × 专业背景" data-evidence="街景 AI + 空间分析；小论文投《西部人居环境学刊》在审；方法覆盖影像、路网与空间评价。"><i class="dot dot-mid"></i><span class="ev">影像 + 空间分析</span></div>
+          <div class="cell clickable" data-title="低空消防 × 专业背景" data-evidence="遥感、GIS、风险建模与 30m 全域制图；直接对应空间信息应用与应急行业。"><i class="dot dot-strong"></i><span class="ev">遥感 / GIS / 风险建模</span></div>
+          <div class="cell"><i class="dot dot-none"></i><span class="ev">—</span></div>
+          <div class="cell"><i class="dot dot-none"></i><span class="ev">—</span></div>
+
+          <div class="cell rowhead">行业应用相关实习或领域项目</div>
+          <div class="cell clickable" data-title="城市认知 × 行业项目" data-evidence="面向 TOD、POI 数据质检、功能区识别；是一套可复用的城市空间分析路线。"><i class="dot dot-mid"></i><span class="ev">TOD / POI 质检</span></div>
+          <div class="cell clickable" data-title="街景慢行 × 行业项目" data-evidence="面向绿道选线、慢行规划、景观风貌评估、文旅 GIS；属于城市空间品质方向。"><i class="dot dot-mid"></i><span class="ev">绿道 / 景观评估</span></div>
+          <div class="cell clickable" data-title="低空消防 × 行业项目" data-evidence="大连全域低空消防；四类场景与机巢配置；直接对应应急管理与低空经济。"><i class="dot dot-strong"></i><span class="ev">低空消防 / 应急</span></div>
+          <div class="cell clickable" data-title="百度 × 行业项目" data-evidence="推荐策略与用户增长；训练了指标定义、A/B 实验与归因迭代。"><i class="dot dot-mid"></i><span class="ev">指标 / A/B</span></div>
+          <div class="cell clickable" data-title="算能 × 行业项目" data-evidence="15+ 企业客户白牌化；从能力清单到方案交付；训练了客户对接与交付管理。"><i class="dot dot-strong"></i><span class="ev">15+ 客户 / 交付</span></div>
+
+          <div class="cell rowhead">任务论证、市场对接、独立对接任务</div>
+          <div class="cell"><i class="dot dot-none"></i><span class="ev">—</span></div>
+          <div class="cell"><i class="dot dot-none"></i><span class="ev">—</span></div>
+          <div class="cell clickable" data-title="低空消防 × 任务论证" data-evidence="完成“需求—约束—缺口—配置”全流程；能把技术结果转成配置建议与决策依据。"><i class="dot dot-mid"></i><span class="ev">需求—方案全流程</span></div>
+          <div class="cell clickable" data-title="百度 × 任务论证" data-evidence="用指标定义问题、用实验验证方案；对应需求分析与效果评估。"><i class="dot dot-mid"></i><span class="ev">指标定义 / 验证</span></div>
+          <div class="cell clickable" data-title="算能 × 任务论证" data-evidence="逐家识别客户场景、预算与交付边界；把能力裁剪成客户可接受的方案。"><i class="dot dot-strong"></i><span class="ev">客户对接 / 方案裁剪</span></div>
+
+          <div class="cell rowhead">重大工程方案编写或实施经验</div>
+          <div class="cell clickable" data-title="城市认知 × 方案编写" data-evidence="形成“数据获取—治理—聚类—语义关联”的可复用分析路线，可沉淀为方法文档。"><i class="dot dot-mid"></i><span class="ev">可复用路线</span></div>
+          <div class="cell clickable" data-title="街景慢行 × 方案编写" data-evidence="完成街景慢行四层技术架构与指标方法；小论文在审。"><i class="dot dot-mid"></i><span class="ev">四层技术架构</span></div>
+          <div class="cell clickable" data-title="低空消防 × 方案编写" data-evidence="硕士学位论文；2 万字省级结题报告主笔；30m 风险图、缺口图与配置建议。"><i class="dot dot-strong"></i><span class="ev">论文 / 2 万字报告</span></div>
+          <div class="cell"><i class="dot dot-none"></i><span class="ev">—</span></div>
+          <div class="cell clickable" data-title="算能 × 方案编写" data-evidence="白皮书、计费文档、调用文档、SOP；把一次性交付沉淀成可复用材料。"><i class="dot dot-strong"></i><span class="ev">白皮书 / 文档体系</span></div>
+
+          <div class="cell rowhead">军工项目流程、保密要求与投标商务</div>
+          <div class="gap"><b>持续学习：</b>本科阶段接触过招投标相关课程，具备基本概念；军工项目流程、保密要求与正式投标商务，计划在前六个月通过跟项目、读规范、参与标书编制逐步补齐。</div>
+        </div>
+      </div>
+      <aside class="aside-box">
+        <b>我对岗位的理解</b><br>
+        论证工作既要理解行业需求，也要能把技术方案、预算与风险讲清楚，还要能跟客户和内部团队持续沟通。<br><br>
+        <b>我的匹配</b><br>
+        低空消防研究让我完整走过“需求—约束—缺口—配置”；城市认知与街景研究让我熟悉空间数据治理与评价；两段实习让我接触到客户对接、方案裁剪与交付文档。<br><br>
+        <b>继续学习</b><br>
+        军工项目流程、保密要求与正式投标商务，我希望在前六个月通过跟项目、读规范、参与标书编制逐步补齐。
+        <div class="small">点击矩阵单元格，可展开对应证据。</div>
+      </aside>
+    </div>
+    <div class="insight-bar"><b>我对岗位的理解是：</b>先把需求与要求弄清楚，再把方案、预算与风险讲明白；我的经历覆盖了其中一部分，剩下的在实践工作中补齐。</div>
+    <div class="slide-foot"><span>蔡笑语 · 论证工程师面试 · 2026.11</span><span class="page">08 / 10</span></div>
+  </section>
+
+  <!-- 09 plan -->
+  <section class="slide" data-section="04" data-title="工作设想" data-sub="前六个月熟悉业务，一至三年形成方向积累">
+    <div class="slide-head">
+      <div class="section-label">04 · 岗位理解 / 工作设想</div>
+      <h1>工作设想：前六个月熟悉业务，一至三年形成方向积累</h1>
+      <p class="subtitle">先熟悉业务与流程，再在一个行业方向上形成可交付的积累。</p>
+    </div>
+    <div class="plan-grid">
+      <div class="timeline">
+        <div class="phase"><div class="time">0–6 个月</div><h3>摸清业务，建立台账</h3><ul><li>读行业规划与单位公开材料，整理政策、术语与案例清单。</li><li>熟悉空间信息应用的主要业务方向与典型项目。</li><li>旁听项目例会，理解需求、方案、投标、交付的实际流程。</li></ul></div>
+        <div class="phase"><div class="time">6–12 个月</div><h3>参与项目，独立写章节</h3><ul><li>参与 1–2 个项目的资料收集、方案章节起草与客户沟通。</li><li>学习保密、质量与成果管理要求，形成自己的材料模板。</li><li>把一线需求带回方案，开始积累行业观察。</li></ul></div>
+        <div class="phase"><div class="time">1–3 年</div><h3>负责一个方向，形成方案包</h3><ul><li>逐步独立承担应急 / 低空方向的论证与投标工作。</li><li>形成可复用的方案包、指标库与案例库。</li><li>能用 Agent / RAG 建立政策—能力—案例库，提高材料复用效率。</li></ul></div>
+      </div>
+      <div class="commit">
+        <h3>四条承诺</h3>
+        <div class="item"><div class="n">01 · LONG TERM</div><p>希望在单位长期在岗，把第一份工作做深、做扎实。</p></div>
+        <div class="item"><div class="n">02 · GAP CLOSING</div><p>补齐军工流程、标书商务与行业规范，逐步独立承担方案与投标工作。</p></div>
+        <div class="item"><div class="n">03 · RESPONSIBILITY</div><p>把一线需求带回方案，对客户、对方案、对结果负责。</p></div>
+        <div class="item"><div class="n">04 · TOOLING</div><p>把重复的材料工作沉淀为模板、SOP 与知识库，让方案可复用、可交接。</p></div>
+      </div>
+    </div>
+    <div class="plan-goal"><b>职业目标：</b>希望在专业方向上持续积累，逐步成为能对客户、对方案、对结果负责的人；先把第一年的具体工作做扎实。</div>
+    <div class="plan-note">我想在专业的基础上，在行业中深耕；先把具体工作做扎实，再谈更远的目标。</div>
+    <div class="slide-foot"><span>蔡笑语 · 论证工程师面试 · 2026.11</span><span class="page">09 / 10</span></div>
+  </section>
+
+  <!-- 10 closing -->
+  <section class="slide closing dark" data-section="04" data-title="结束页" data-sub="感谢与背景信息">
+    <div class="grid"></div>
+    <div class="body">
+      <div class="kicker">THANK YOU · 2026.11</div>
+      <h1>感谢各位领导，请批评指正</h1>
+      <div class="sub">如果有机会加入，我愿意从具体工作做起，用结果来回报信任。</div>
+    </div>
+    <div class="contact">
+      <div><div class="label">NAME</div><div class="value">蔡笑语</div></div>
+      <div><div class="label">BACKGROUND</div><div class="value">大连理工大学 · 城乡规划硕士 · 2027 届</div></div>
+      <div><div class="label">POSITION</div><div class="value">论证工程师 · 第一事业部</div></div>
+    </div>
+    <div class="slide-foot"><span>Interactive deck · 2026.11</span><span class="page">10 / 10</span></div>
+  </section>
+</div>
+
+<!-- HUD -->
+<div id="hud">
+  <div class="progress" id="progress"></div>
+  <button id="helpBtn" class="help-fab" aria-label="快捷键">?</button>
+</div>
+
+<!-- overview -->
+<div id="overview" aria-hidden="true">
+  <div class="ov-head"><h2>总览</h2><button class="close" id="ovClose">关闭 ESC</button></div>
+  <div class="ov-grid" id="ovGrid"></div>
+  <div class="ov-foot">点击任意页跳转 · 按 O 或 Esc 关闭</div>
+</div>
+
+<!-- drawer -->
+<div id="backdrop"></div>
+<aside id="drawer" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="drawer-head"><div><div class="k" id="drawerKicker">DETAIL</div><h2 id="drawerTitle">细节</h2></div><button class="drawer-close" id="drawerClose" aria-label="关闭">×</button></div>
+  <div class="drawer-body" id="drawerBody"></div>
+</aside>
+
+<!-- help -->
+<div id="help" aria-hidden="true">
+  <div class="help-card">
+    <h2>快捷键</h2>
+    <table>
+      <tr><td>← / →</td><td>上一页 / 下一页</td></tr>
+      <tr><td>Space</td><td>下一页</td></tr>
+      <tr><td>O</td><td>打开 / 关闭总览</td></tr>
+      <tr><td>F</td><td>全屏</td></tr>
+      <tr><td>Esc</td><td>关闭抽屉 / 总览</td></tr>
+      <tr><td>?</td><td>打开 / 关闭帮助</td></tr>
+    </table>
+    <div style="display:flex;gap:18px;align-items:center;margin-top:18px">
+      <button class="close" id="helpClose">关闭</button>
+      <button class="close" id="printBtn">打印 / 导出 PDF</button>
+    </div>
+    <div style="font-size:11px;color:#6B7280;line-height:1.6;margin-top:12px">打印时每个 slide 一页；建议浏览器缩放 100%，纸张选择横向。</div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const stage = document.getElementById('stage');
+  const progress = document.getElementById('progress');
+  const drawer = document.getElementById('drawer');
+  const drawerTitle = document.getElementById('drawerTitle');
+  const drawerKicker = document.getElementById('drawerKicker');
+  const drawerBody = document.getElementById('drawerBody');
+  const backdrop = document.getElementById('backdrop');
+  const overview = document.getElementById('overview');
+  const ovGrid = document.getElementById('ovGrid');
+  const help = document.getElementById('help');
+  let current = 0;
+
+  // progress segments
+  slides.forEach(()=>{ const d=document.createElement('div'); d.className='seg'; progress.appendChild(d); });
+  const segs = Array.from(progress.children);
+
+  function show(n, push=true){
+    n = Math.max(0, Math.min(slides.length-1, n));
+    current = n;
+    slides.forEach((s,i)=>s.classList.toggle('active', i===n));
+    segs.forEach((s,i)=>s.classList.toggle('on', i===n));
+    document.body.classList.toggle('on-dark', slides[n].classList.contains('dark'));
+    if(push) history.replaceState(null,'','#p'+(n+1));
+  }
+  function next(){ show(current+1); }
+  function prev(){ show(current-1); }
+
+  // overview
+  slides.forEach((s,i)=>{
+    const card = document.createElement('div');
+    card.className='ov-card';
+    card.innerHTML = '<div class="n">'+String(i+1).padStart(2,'0')+'</div><div class="t">'+(s.dataset.title||'')+'</div><div class="s">'+(s.dataset.sub||'')+'</div>';
+    card.addEventListener('click',()=>{ closeOverview(); show(i); });
+    ovGrid.appendChild(card);
+  });
+  function openOverview(){ overview.classList.add('open'); overview.setAttribute('aria-hidden','false'); }
+  function closeOverview(){ overview.classList.remove('open'); overview.setAttribute('aria-hidden','true'); }
+  function toggleOverview(){ overview.classList.contains('open') ? closeOverview() : openOverview(); }
+
+  // drawers
+  const DRAWERS = {
+    point: {k:'POINT · 研究细节', t:'城市认知场所', h:`
+      <h3>数据与治理</h3><p>大连全域 34 万+ POI，覆盖 10+ 大类、100+ 小类；公开 API 获取，完成坐标纠偏、属性去重、业态分类与 IQR 异常值剔除，抽样准确率 95%+。</p>
+      <h3>方法</h3><p>DBSCAN 空间密度聚类识别站点周边集聚范围；再构建“空间邻近 + 语义共现”双权重，用缓冲区与网页共现交叉验证，避免单一距离指标的偏差。</p>
+      <h3>结果与验证</h3><p>西安路、青泥洼桥等站点的认知边界与公认商圈吻合；被快速路、铁路切割的区域明显收缩，沿商业街方向延伸——这正是传统 500m 缓冲区会误判的地方。</p>
+      <h3>应用</h3><p>TOD 站点边界、POI 数据质检、城市功能区识别；形成“获取—治理—聚类—语义关联”的可复用路线。</p>
+      <div class="note">能力：空间数据治理 · 空间聚类 · 语义关联分析</div>` },
+    line: {k:'LINE · 研究细节', t:'街景慢行体验', h:`
+      <h3>问题</h3><p>传统导航只算距离/时间；现有景观路线研究多依赖人工打分，难以批量。美景与安全，都是“人本体验”，但没有进入路径优化的目标函数。</p>
+      <h3>数据</h3><p>百度/高德街景 API（50m 间距、4 个方向）；OSM 路网；事故点、夜间灯光、安全设施 POI；大众点评/小红书语义文本。</p>
+      <h3>方法</h3><p>语义分割识别植被、水体、建筑、天空、道路、围挡；构建 5 维美景度（绿化、水体、天空、整洁、界面丰富）；G1–CRITIC 组合赋权；安全度多因子；改进 Dijkstra/A* 求多目标路径。</p>
+      <h3>输出与应用</h3><p>美景—安全—效率的路线方案；可用于绿道选线、慢行系统规划、城市景观风貌批量评估、文旅 GIS。</p>
+      <div class="note">小论文投《西部人居环境学刊》在审。能力：AI 评价 · 多指标赋权 · 多目标优化</div>` },
+    face: {k:'AREA · 研究细节', t:'低空消防应急', h:`
+      <div class="metric"><div><b>13,276</b><span>km² 全域</span></div><div><b>30m</b><span>栅格</span></div><div><b>1,268</b><span>野地火点</span></div><div><b>55+19</b><span>消防站</span></div></div>
+      <h3>需求</h3><p>城市建成区 PSR + G1–CRITIC；野地 MODIS 火点 + RF/SHAP（随机 AUC 0.661，空间分块 0.635）；剥离现状响应层 R，得到纯粹需求面。</p>
+      <h3>约束与可达</h3><p>对地后果（M350/FC30）、三维可飞性（超高层/电力/空域）、16 邻域受限路径；多模式 2SFCA + 双变量 LISA + 风险加权基尼。</p>
+      <h3>配置</h3><p>主城高密、临港石化、山林 WUI、离岸海岛四类场景；场景→功能→机型→机巢；MCLP/p-Median 做配置比选。</p>
+      <div class="note">能力：多源数据融合 · 空间建模 · 缺口诊断 · 方案配置</div>` },
+    'face-method': {k:'AREA · 可展开细节', t:'方法与数据', h:`
+      <h3>双轨风险</h3><p>城市建成区用 PSR 五因子与 G1–CRITIC；野地用 9 因子 RF + TreeSHAP，并做 10km 空间分块交叉验证，避免空间自相关导致的精度虚高。</p>
+      <h3>需求面</h3><p>把现状响应层 R 从风险中剥离，得到纯粹需求面 D_fire，避免后续选址把“供需”重复计入。</p>
+      <h3>供给约束</h3><p>对地后果按机型与人口暴露计算；三维可飞性筛查超高层、电力走廊与空域；16 邻域受限路径修正直线距离失真。</p>
+      <h3>可达与缺口</h3><p>地面路网 + 无人机受限路径，多模式高斯 2SFCA；双变量 LISA 识别“高需求—低可达”错配；风险加权基尼衡量公平。</p>
+      <h3>风险底图</h3><img src="assets/risk_mosaic.png" alt="大连市火灾综合风险空间格局" style="width:100%;border:1px solid #D9D2C3;margin:6px 0 2px"><div style="font-size:10px;color:#6B7280;line-height:1.4">全域 30m 火灾综合风险：南部主城—旅顺半岛与中北部山地双极集聚。</div>
+      <h3>现状覆盖</h3><img src="assets/fire_cover5.png" alt="大连市现状消防站5分钟车程覆盖" style="width:100%;border:1px solid #D9D2C3;margin:6px 0 2px"><div style="font-size:10px;color:#6B7280;line-height:1.4">现状消防站 5 分钟覆盖：蓝色可达，灰色为盲区。</div>
+      <div class="note">局限：无出警记录；MODIS 1km 尺度；空域政策易变；响应面为规划级代理，不是运行级仿真。</div>` },
+    'face-config': {k:'AREA · 可展开细节', t:'结果与配置', h:`
+      <h3>缺口</h3><p>高风险 ∧ 低可达；双变量 LISA 热点；对比“仅地面”与“地面+无人机”的边际增益，确认无人机真正补位的位置。</p>
+      <h3>场景</h3><p>主城高密、临港石化、山林 WUI、离岸海岛；不同场景匹配不同机型、功能与制度通道。</p>
+      <h3>配置</h3><p>MCLP 最大覆盖 / p-Median 最小阻抗；共址、新增、空域协同三类情景；输出分级分类的机巢配置建议。</p>
+      <h3>迁移</h3><p>同一套“需求—约束—缺口—配置”方法，可迁移到应急、林草、水利、自然资源等空间信息应用。</p>
+      <div class="note">能力：缺口诊断 · 方案配置 · 跨场景迁移</div>` },
+    baidu: {k:'BAIDU · 2026.07–09', t:'百度推荐策略', h:`
+      <h3>场景</h3><p>短剧/合集延续消费；大环境增量有限，需要精细化运营与用户心智建设。</p>
+      <h3>方法</h3><p>融合 user-agent、内容理解与消费历史，借助大模型 Agent 判别沉浸状态并生成训练样本；引入 Rankmixer 升级 LTV 短剧模型；建设高光点标注与互动特效工作流。</p>
+      <h3>结果</h3><p>人均时长 +2%，快滑率 -0.53%，有效播放率 +0.32%；Feed DAU +0.09%，入口时长 +0.93%。</p>
+      <div class="note">能力：指标定义 · A/B 实验 · 归因迭代</div>` },
+    bitmain: {k:'BITMAIN · 2026.03–06', t:'比特大陆·算能 AI 平台', h:`
+      <h3>场景</h3><p>面向 15+ 企业客户的模型服务白牌化：品牌定制 + 模型服务 + 智能助手 + 商业化运营系统。</p>
+      <h3>方法</h3><p>把平台能力整理成“能力清单”，按客户需求裁剪组合；搭建白皮书、计费、调用文档体系；对 20+ 模型做指令遵循、逻辑推理、风格保真、TTFT/延时评测。</p>
+      <h3>结果</h3><p>交付周期 4→2 周；自助诊断 Agent 问答准确率 72%→92%，首响从天级到分钟级；B 端客户看板支撑增长/漏斗/消耗分析。</p>
+      <div class="note">能力：客户对接 · 方案设计 · 交付管理 · 模型评测</div>` }
+  };
+  function openDrawer(key){
+    const d = DRAWERS[key];
+    if(!d) return;
+    drawerKicker.textContent = d.k;
+    drawerTitle.textContent = d.t;
+    drawerBody.innerHTML = d.h;
+    drawer.classList.add('open');
+    backdrop.classList.add('show');
+    drawer.setAttribute('aria-hidden','false');
+    document.getElementById('drawerClose').focus();
+  }
+  function openEvidence(title, evidence){
+    drawerKicker.textContent = 'EVIDENCE · 可展开证据';
+    drawerTitle.textContent = title;
+    drawerBody.innerHTML = '<p style="font-size:14px;line-height:1.8">'+evidence+'</p><div class="note">这条证据来自前面的项目页或实习页，可在对应页面展开更多细节。</div>';
+    drawer.classList.add('open');
+    backdrop.classList.add('show');
+    drawer.setAttribute('aria-hidden','false');
+    document.getElementById('drawerClose').focus();
+  }
+  function closeDrawer(){
+    drawer.classList.remove('open');
+    backdrop.classList.remove('show');
+    drawer.setAttribute('aria-hidden','true');
+  }
+
+  // events
+  document.addEventListener('keydown', e=>{
+    if(e.key==='Escape'){ closeDrawer(); closeOverview(); help.classList.remove('open'); return; }
+    if(drawer.classList.contains('open') || overview.classList.contains('open') || help.classList.contains('open')) return;
+    if(e.key==='ArrowRight' || e.key==='PageDown' || e.key===' '){ e.preventDefault(); next(); }
+    else if(e.key==='ArrowLeft' || e.key==='PageUp'){ e.preventDefault(); prev(); }
+    else if(e.key==='Home'){ show(0); }
+    else if(e.key==='End'){ show(slides.length-1); }
+    else if(e.key.toLowerCase()==='o'){ toggleOverview(); }
+    else if(e.key.toLowerCase()==='f'){ toggleFullscreen(); }
+    else if(e.key==='?'){ help.classList.toggle('open'); }
+  });
+  document.getElementById('ovClose').addEventListener('click',closeOverview);
+  document.getElementById('drawerClose').addEventListener('click',closeDrawer);
+  backdrop.addEventListener('click',closeDrawer);
+  document.getElementById('printBtn').addEventListener('click',()=>window.print());
+  document.getElementById('helpBtn').addEventListener('click',()=>help.classList.add('open'));
+  document.getElementById('helpClose').addEventListener('click',()=>help.classList.remove('open'));
+  document.querySelectorAll('[data-drawer]').forEach(el=>el.addEventListener('click',()=>openDrawer(el.dataset.drawer)));
+  document.querySelectorAll('[data-evidence]').forEach(el=>el.addEventListener('click',()=>openEvidence(el.dataset.title, el.dataset.evidence)));
+  document.querySelectorAll('[data-jump]').forEach(el=>el.addEventListener('click',()=>show(parseInt(el.dataset.jump,10))));
+
+  function toggleFullscreen(){
+    if(!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+    else document.exitFullscreen?.();
+  }
+
+  // swipe
+  let sx=0, sy=0;
+  document.addEventListener('touchstart',e=>{ sx=e.touches[0].clientX; sy=e.touches[0].clientY; },{passive:true});
+  document.addEventListener('touchend',e=>{
+    const dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy;
+    if(Math.abs(dx)>60 && Math.abs(dx)>Math.abs(dy)){ dx<0?next():prev(); }
+  },{passive:true});
+
+  // scale stage
+  function resize(){
+    const s = Math.min(window.innerWidth/1600, window.innerHeight/900);
+    stage.style.transform = 'scale('+s+')';
+    stage.style.left = ((window.innerWidth-1600*s)/2)+'px';
+    stage.style.top = ((window.innerHeight-900*s)/2)+'px';
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  // initial slide
+  if(location.search.includes('clean')) document.body.classList.add('clean');
+  const m = location.hash.match(/#p(\d+)/);
+  show(m ? parseInt(m[1],10)-1 : 0, false);
+  const params = new URLSearchParams(location.search);
+  if(params.get('overview')) openOverview();
+  if(params.get('drawer')) openDrawer(params.get('drawer'));
+})();
+</script>
+</body>
+</html>
