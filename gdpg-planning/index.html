@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>蔡笑语 · 基建规划岗面试</title>
 <style>
   :root{
@@ -273,6 +273,91 @@
   .help-card .close{margin-top:18px;font-size:12px;color:var(--muted);border-bottom:1px solid var(--line)}
 
   @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+
+  /* ---------- mobile ---------- */
+  .mobile-nav{display:none;position:fixed;left:0;right:0;bottom:0;height:58px;background:rgba(247,244,237,.97);border-top:1px solid var(--line);z-index:60;align-items:center;justify-content:space-between;padding:0 18px calc(6px + env(safe-area-inset-bottom));pointer-events:auto}
+  .mobile-nav button{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;font-size:20px;color:var(--ink);background:#fff}
+  .mobile-nav span{font-size:11px;color:var(--muted);letter-spacing:.08em}
+  .rotate-hint{display:none;position:fixed;bottom:72px;left:50%;transform:translateX(-50%);background:var(--dark);color:#fff;padding:8px 12px;border-radius:22px;z-index:65;align-items:center;gap:10px;font-size:11px;box-shadow:0 3px 10px rgba(0,0,0,.18);white-space:nowrap}
+  .rotate-hint button{color:var(--gold-soft);font-size:11px;border-bottom:1px solid var(--gold-soft);padding-bottom:1px}
+  .rotate-hint #rotateClose{font-size:14px;border-bottom:none;padding:0 2px}
+
+  @media (max-width: 960px){
+    html,body{overflow-y:auto;overflow-x:hidden;background:var(--bg)}
+    #stage{position:static!important;width:100%!important;height:auto!important;transform:none!important;left:0!important;top:0!important;overflow:visible!important}
+    .slide{position:relative!important;width:100%!important;height:auto!important;min-height:100dvh;padding:20px 16px 80px!important;display:none}
+    .slide.active{display:block!important;animation:none!important}
+    .slide-head{margin-bottom:16px;padding-bottom:12px}
+    .section-label{font-size:10px}
+    h1{font-size:26px!important;line-height:1.3!important;margin:10px 0 8px!important}
+    .subtitle{font-size:14px!important;line-height:1.55!important;padding-left:10px}
+    .slide-foot{position:static!important;margin-top:24px;padding-top:8px;font-size:10px}
+    .about-grid,.research-grid,.intern-grid,.matrix-wrap,.plan-grid,.two-col{grid-template-columns:1fr!important;height:auto!important;gap:12px!important}
+    .about-card{min-height:auto!important;padding:14px 16px}
+    .about-card li{font-size:13px}
+    .cap-strip{grid-template-columns:1fr 1fr;gap:12px}
+    .research-col{min-height:auto!important;padding:14px}
+    .research-col .mini{height:60px}
+    .research-col .row{font-size:12.5px}
+    .research-thesis{font-size:12.5px}
+    .two-col .stack,.two-col .figure{height:auto!important}
+    .figure{height:auto!important;min-height:0}
+    .figure img{height:auto!important;max-height:300px}
+    .figure-stack{height:auto!important}
+    .block p{font-size:14px;line-height:1.65}
+    .proof{gap:10px}
+    .intern-col{padding:0!important;border-right:none!important}
+    .intern-col:first-child{border-bottom:1px solid var(--line);padding-bottom:14px!important;margin-bottom:14px}
+    .intern-row p{font-size:13.5px}
+    .methods,.story-strip{grid-template-columns:1fr!important;gap:12px}
+    .highlight-strip{grid-template-columns:1fr 1fr}
+    .highlight-strip div:nth-child(2){border-right:none}
+    .highlight-strip div:nth-child(3){border-top:1px solid var(--line)}
+    .highlight-strip div:nth-child(4){border-top:1px solid var(--line)}
+    .matrix-wrap{gap:18px!important}
+    .matrix-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;padding-bottom:4px}
+    .matrix-scroll::before{content:"左右滑动查看完整矩阵";display:block;font-size:10px;color:var(--muted);margin:0 0 6px}
+    .matrix{min-width:860px}
+    .matrix .cell{min-height:62px;font-size:12px}
+    .aside-box{font-size:13px}
+    .timeline{padding-left:22px}
+    .commit{margin-top:14px}
+    .cover,.closing{min-height:100dvh;height:auto!important;padding:28px 20px!important}
+    .cover .body,.closing .body{position:static!important;width:auto!important;padding-top:60px}
+    .cover h1,.closing h1{font-size:36px!important;line-height:1.25}
+    .cover .sub{font-size:18px}
+    .cover .meta,.closing .contact{position:static!important;grid-template-columns:1fr!important;gap:14px;margin-top:36px}
+    .cover .top{position:static!important;display:flex;justify-content:space-between;margin-bottom:18px}
+    .cover .orb{display:none}
+    .closing .body{padding-top:90px}
+    .catalog-wrap{grid-template-columns:1fr!important;gap:0}
+    .catalog-aside{display:none}
+    .catalog{grid-template-columns:42px 1fr!important}
+    .catalog .num{grid-column:1}
+    .catalog .title{grid-column:2}
+    .catalog .num,.catalog .title{border-top:1px solid var(--line);padding:14px 0}
+    .catalog .num{font-size:24px}
+    .catalog .title{font-size:18px}
+    .catalog .note{grid-column:1 / -1;border-top:none!important;padding:0 0 14px 42px;font-size:12.5px}
+    .framework{height:auto!important;padding:16px}
+    .fstage{gap:8px}
+    .metric-row{gap:16px;flex-wrap:wrap}
+    .insight-bar{font-size:12px}
+    #hud .help-fab{top:auto;bottom:70px;right:14px;width:34px;height:34px;font-size:15px;opacity:.85}
+    .mobile-nav{display:flex}
+    #drawer{width:100%!important}
+    #overview{padding:24px 18px}
+    .ov-grid{grid-template-columns:1fr 1fr}
+    .help-card{width:calc(100vw - 32px)!important;padding:22px 20px}
+  }
+
+  @media (max-width: 960px) and (orientation: portrait){
+    .rotate-hint{display:flex}
+  }
+  @media (max-width: 500px){
+    .ov-grid{grid-template-columns:1fr}
+  }
+
   @media print{
     html,body{background:#fff;overflow:visible}
     #hud,#overview,#drawer,#backdrop,#help{display:none!important}
@@ -594,6 +679,7 @@
     <div class="matrix-wrap">
       <div>
         <div class="legend"><span><i class="dot dot-strong"></i>较有基础</span><span><i class="dot dot-mid"></i>有接触</span><span><i class="dot dot-none"></i>继续学习</span><span style="color:#8A8173">点击单元格看证据</span></div>
+        <div class="matrix-scroll">
         <div class="matrix">
           <div class="cell head">我理解的岗位要求</div>
           <div class="cell head">城市认知研究</div>
@@ -632,6 +718,7 @@
 
           <div class="cell rowhead">电力系统基础（潮流/短路/负荷预测）、输变电工程流程与投资测算</div>
           <div class="gap"><b>持续学习：</b>本科阶段接触过招投标相关课程，具备基本概念；电力系统基础（负荷预测、网架结构、潮流/短路计算）、输变电工程流程与投资测算，计划在前六个月通过跟项目、读规范、参与可研编制逐步补齐。</div>
+        </div>
         </div>
       </div>
       <aside class="aside-box">
@@ -695,6 +782,8 @@
 <div id="hud">
   <div class="progress" id="progress"></div>
   <button id="helpBtn" class="help-fab" aria-label="快捷键">?</button>
+  <div class="mobile-nav" id="mobileNav"><button id="mPrev" aria-label="上一页">‹</button><span id="mPage">01 / 10</span><button id="mNext" aria-label="下一页">›</button></div>
+  <div class="rotate-hint" id="rotateHint"><span>横屏观看更清晰</span><button id="rotateBtn">全屏横屏</button><button id="rotateClose" aria-label="关闭">×</button></div>
 </div>
 
 <!-- overview -->
@@ -744,6 +833,7 @@
   const overview = document.getElementById('overview');
   const ovGrid = document.getElementById('ovGrid');
   const help = document.getElementById('help');
+  const mPage = document.getElementById('mPage');
   let current = 0;
 
   // progress segments
@@ -756,6 +846,7 @@
     slides.forEach((s,i)=>s.classList.toggle('active', i===n));
     segs.forEach((s,i)=>s.classList.toggle('on', i===n));
     document.body.classList.toggle('on-dark', slides[n].classList.contains('dark'));
+    if(mPage) mPage.textContent = String(n+1).padStart(2,'0') + ' / ' + slides.length;
     if(push) history.replaceState(null,'','#p'+(n+1));
   }
   function next(){ show(current+1); }
@@ -879,15 +970,31 @@
     if(Math.abs(dx)>60 && Math.abs(dx)>Math.abs(dy)){ dx<0?next():prev(); }
   },{passive:true});
 
-  // scale stage
+  // scale stage / mobile layout
+  function isMobile(){ return window.innerWidth <= 960; }
   function resize(){
+    if(isMobile()){
+      stage.style.transform = 'none';
+      stage.style.left = '0px';
+      stage.style.top = '0px';
+      return;
+    }
     const s = Math.min(window.innerWidth/1600, window.innerHeight/900);
     stage.style.transform = 'scale('+s+')';
     stage.style.left = ((window.innerWidth-1600*s)/2)+'px';
     stage.style.top = ((window.innerHeight-900*s)/2)+'px';
   }
-  window.addEventListener('resize', resize);
-  resize();
+  function applyMode(){ resize(); }
+  window.addEventListener('resize', applyMode);
+  window.addEventListener('orientationchange', ()=>setTimeout(applyMode, 120));
+  document.getElementById('mPrev').addEventListener('click', prev);
+  document.getElementById('mNext').addEventListener('click', next);
+  document.getElementById('rotateBtn').addEventListener('click', async ()=>{
+    try{ await document.documentElement.requestFullscreen?.(); }catch(e){}
+    try{ await screen.orientation?.lock?.('landscape'); }catch(e){}
+  });
+  document.getElementById('rotateClose').addEventListener('click',()=>{ document.getElementById('rotateHint').style.display='none'; });
+  applyMode();
 
   // initial slide
   if(location.search.includes('clean')) document.body.classList.add('clean');
@@ -896,6 +1003,7 @@
   const params = new URLSearchParams(location.search);
   if(params.get('overview')) openOverview();
   if(params.get('drawer')) openDrawer(params.get('drawer'));
+
 })();
 </script>
 </body>
